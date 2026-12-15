@@ -1,0 +1,44 @@
+/* Motion patterns adapted for this static site from React Bits. */
+.stats { overflow: clip; }
+.projects { gap: 10px; }
+.proj { isolation: isolate; overflow: hidden; }
+.proj .spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle closest-side, rgba(213, 107, 118, .24), rgba(248, 217, 213, .44) 48%, transparent);
+  transition: opacity .24s ease-out;
+}
+.proj > :not(.spotlight) { position: relative; z-index: 1; }
+.proj::before { z-index: 2; }
+
+.hero-button[data-magnet] {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: transform .25s ease, translate .2s cubic-bezier(.2, .75, .25, 1), box-shadow .25s ease, background .25s ease;
+}
+.hero-button[data-magnet] > span {
+  display: inline-block;
+  transition: transform .28s cubic-bezier(.2, .75, .25, 1);
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .proj[data-lit] .spotlight { opacity: 1; }
+  .hero-button[data-magnet][data-pulling] > span {
+    transform: translate(var(--pull-x, 0px), var(--pull-y, 0px));
+    transition-duration: .1s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > .hero-anim { animation-duration: .52s; animation-delay: 0ms; }
+  .hero-copy > :nth-child(2) { animation-delay: 45ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 90ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 135ms; }
+  .hero-copy > :nth-child(5) { animation-delay: 180ms; }
+  .hero-copy > :nth-child(6) { animation-delay: 225ms; }
+}

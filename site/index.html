@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>曹婷 Zoe · HR 数字化与 AI Native 实践者</title>
+<meta name="description" content="曹婷——翼信科技 HRBP，独立统管 75 人全模块 HR，以 AI Coding 自建 HR 核心系统，组建 AI Native 团队探索组织新形态。">
+<style>
+  :root {
+    --bg: #fff9f4;
+    --bg-alt: #fff0ea;
+    --ink: #2d2023;
+    --muted: #75666b;
+    --faint: #a68f95;
+    --line: #ead9d4;
+    --accent: #d56b76;
+    --accent-deep: #772f4b;
+    --accent-soft: #f8d9d5;
+    --accent-glow: rgba(213,107,118,0.22);
+    --surface: #ffffff;
+    --surface-soft: rgba(255,255,255,.72);
+    --shadow-sm: 0 8px 22px rgba(119,47,75,.06);
+    --shadow-md: 0 18px 44px rgba(119,47,75,.10);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    position: relative;
+    isolation: isolate;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    opacity: .34;
+    background-image: linear-gradient(rgba(213,107,118,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(213,107,118,.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, #000 0, transparent 78%);
+  }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,249,244,0.86);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .3s;
+  }
+  .scroll-progress { position: fixed; top: 0; left: 0; z-index: 100; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), #e59aa0); transform: scaleX(0); transform-origin: left; }
+
+  nav.scrolled {
+    box-shadow: 0 1px 0 var(--line), 0 6px 20px rgba(0,0,0,0.05);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-brand { font-weight: 800; letter-spacing: -0.03em; font-size: 17px; }
+  .nav-brand .dot { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    position: relative; font-size: 14px; color: var(--muted);
+    transition: color .15s; padding: 2px 0;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -2px;
+    width: 0; height: 1.5px; background: var(--ink);
+    transition: width .22s cubic-bezier(.16,.84,.44,1);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.is-active { color: var(--ink); }
+  .nav-links a.is-active::after { width: 100%; }
+  .nav-links a { min-height: 32px; display: inline-flex; align-items: center; }
+
+  /* ---------- Hero ---------- */
+  header { position: relative; isolation: isolate; padding: 96px 0 56px; overflow: hidden; }
+  header::after { content: ""; position: absolute; width: 520px; height: 520px; top: -230px; right: -180px; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(213,107,118,.16), transparent 68%); filter: blur(8px); animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(.96); opacity: .7; } 50% { transform: scale(1.05); opacity: 1; } }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px;
+    color: var(--accent); letter-spacing: 0.02em;
+  }
+  .eyebrow::before {
+    content: ""; width: 20px; height: 2px; background: var(--accent); animation: signalPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes signalPulse { 0%, 100% { transform: scaleX(.7); opacity: .55; } 50% { transform: scaleX(1); opacity: 1; } }
+  h1 {
+    font-size: 52px; line-height: 1.22; font-weight: 700;
+    letter-spacing: -0.02em; margin: 20px 0 0;
+  }
+  .hero-sub {
+    font-size: 19px; color: var(--muted);
+    max-width: 620px; margin-top: 20px; line-height: 1.8;
+  }
+  .hero-tags { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 100px;
+    padding: 5px 14px;
+    transition: border-color .2s, color .2s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-signal { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+  .hero-signal .signal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); animation: dotPulse 2.2s ease-in-out infinite; }
+  @keyframes dotPulse { 0%, 100% { box-shadow: 0 0 0 4px var(--accent-soft); } 50% { box-shadow: 0 0 0 8px rgba(213,107,118,.05); } }
+
+  /* ---------- Hero entrance animation ---------- */
+  .hero-anim {
+    opacity: 0;
+    animation: heroIn .8s cubic-bezier(.16,.84,.44,1) forwards;
+  }
+  .hero-anim:nth-of-type(1) { animation-delay: .05s; }
+  .hero-anim:nth-of-type(2) { animation-delay: .16s; }
+  .hero-anim:nth-of-type(3) { animation-delay: .3s; }
+  .hero-anim:nth-of-type(4) { animation-delay: .44s; }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Stats ---------- */
+  .stats {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg); position: relative;
+  }
+  .stats::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(213,107,118,.04), transparent); transform: translateX(-100%); animation: sweep 8s ease-in-out infinite; }
+  @keyframes sweep { 0%, 35% { transform: translateX(-100%); } 65%, 100% { transform: translateX(100%); } }
+  .stats-grid {
+    max-width: 1080px; margin: 0 auto; padding: 36px 32px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .stat { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); box-shadow: var(--shadow-sm); }
+  .stat .num {
+    font-family: var(--mono); font-size: 34px; font-weight: 600;
+    letter-spacing: -0.02em; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .num .unit { font-size: 17px; color: var(--accent); margin-left: 2px; }
+  .stat .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat { transition: transform .25s ease; }
+  .stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(213,107,118,.4); }
+
+  /* ---------- Section common ---------- */
+  section { padding: 72px 0; }
+  .sec-head { margin-bottom: 40px; max-width: 760px; }
+  .sec-kicker {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .sec-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.045em; margin-top: 8px; }
+
+  .alt { background: var(--bg-alt); }
+
+  /* ---------- About ---------- */
+  .about-copy { font-size: 17px; color: var(--ink); max-width: 720px; line-height: 1.9; }
+  .about-copy strong { font-weight: 600; }
+  .about-copy .hl { color: var(--accent-deep); }
+
+  /* ---------- Capabilities ---------- */
+  .caps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cap { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .cap:hover { transform: translateY(-4px); border-color: rgba(213,107,118,.42); box-shadow: var(--shadow-md); }
+  .cap:nth-child(odd), .cap:nth-child(even) { padding-right: 26px; padding-left: 26px; border-left: 1px solid var(--line); }
+  .cap .idx { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .cap h3 { font-size: 20px; font-weight: 700; margin: 8px 0 12px; letter-spacing: -0.01em; }
+  .cap p { font-size: 14.5px; color: var(--muted); line-height: 1.85; }
+  .cap p .kw { color: var(--ink); }
+
+  /* ---------- Systems ---------- */
+  .systems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .sys {
+    border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: 22px; background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: border-color .2s, transform .2s, box-shadow .2s; position: relative; overflow: hidden;
+  }
+  .sys::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), transparent); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.16,.84,.44,1); }
+  .sys:hover {
+    border-color: var(--accent); transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .sys:hover::before { transform: scaleX(1); }
+  .sys .name { font-weight: 700; font-size: 16.5px; letter-spacing: -0.01em; }
+  .sys .status {
+    display: inline-block; font-family: var(--mono); font-size: 11px;
+    color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 100px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px;
+  }
+  .sys .pain { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.75; }
+  .sys .stack { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 14px; }
+
+  /* ---------- Projects ---------- */
+  .projects { display: flex; flex-direction: column; }
+  .proj {
+    display: grid; grid-template-columns: 64px 1fr; gap: 24px;
+    padding: 30px 26px; border: 1px solid var(--line); border-radius: var(--radius-md); position: relative; transition: border-color .22s ease; background: rgba(255,255,255,.58);
+  }
+  .proj::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .35s cubic-bezier(.16,.84,.44,1); }
+  .proj:hover { border-color: rgba(213,107,118,.36); }
+  .proj:hover::before { transform: scaleY(1); }
+  .proj:last-child { border-bottom: 1px solid var(--line); }
+  .proj .no {
+    font-family: var(--mono); font-size: 15px; color: var(--accent);
+    padding-top: 4px;
+  }
+  .proj .role { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 4px; }
+  .proj h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .proj .lead { font-size: 15px; color: var(--muted); margin-top: 6px; line-height: 1.8; }
+  .proj .lead b { color: var(--ink); font-weight: 600; }
+  .proj .outcome {
+    font-size: 14.5px; color: var(--accent-deep);
+    margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--accent);
+    line-height: 1.8;
+  }
+  .proj .ktags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .proj .ktags span {
+    font-size: 12px; color: var(--muted);
+    background: var(--bg-alt); border-radius: 4px; padding: 3px 9px;
+  }
+
+  /* ---------- Timeline ---------- */
+  .tl { position: relative; }
+  .tl::before { content: ""; position: absolute; left: 191px; top: 0; bottom: 0; width: 1px; background: linear-gradient(var(--accent), var(--line) 80%, transparent); opacity: .5; }
+  .tl-item {
+    display: grid; grid-template-columns: 180px 1fr; gap: 32px;
+    padding: 26px 0; border-top: 1px solid var(--line); position: relative;
+  }
+  .tl-item::after { content: ""; position: absolute; left: 187px; top: 34px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); transition: background .25s, box-shadow .25s, transform .25s; }
+  .tl-item:hover::after { background: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); transform: scale(1.1); }
+  .tl-item:last-child { border-bottom: 1px solid var(--line); }
+  .tl-item .period { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .tl-item .org { font-size: 17px; font-weight: 700; }
+  .tl-item .pos { font-size: 14px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .tl-item .desc { font-size: 14.5px; color: var(--muted); margin-top: 8px; line-height: 1.85; }
+  .tl-item.current .org { position: relative; }
+  .tl-item.current .org::after {
+    content: "当前"; font-size: 11px; font-weight: 600;
+    color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 100px; padding: 1px 8px; margin-left: 10px; vertical-align: 2px;
+  }
+
+  /* ---------- Edu & Certs ---------- */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .edu-grid > div { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .edu-grid h3 { font-family: var(--mono); font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 16px; }
+  .edu-item { padding: 14px 0; border-top: 1px solid var(--line); }
+  .edu-item .org { font-weight: 700; font-size: 15.5px; }
+  .edu-item .meta { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .cert-list { font-size: 14.5px; color: var(--muted); line-height: 2; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background: linear-gradient(135deg, var(--accent-deep), #5d2745); color: #fff4f0;
+  }
+  .contact .sec-kicker { color: #f3b1b5; }
+  .contact .sec-title { color: #fff; }
+  .contact p { font-size: 15px; color: #f0cbd0; max-width: 560px; margin-top: 12px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 28px; }
+  .contact-links a {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 15px; color: #fff;
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 8px;
+    min-height: 44px; padding: 10px 18px; transition: background .18s, border-color .18s, transform .18s;
+  }
+  .contact-links a:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.45); transform: translateY(-1px); }
+
+  footer {
+    background: var(--accent-deep); color: #dca0aa;
+    text-align: center; font-size: 13px; padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ---------- Warm brand hero + avatar ---------- */
+  .hero { min-height: min(760px, calc(100vh - 60px)); display: flex; align-items: center; padding: 64px 0 76px; background: radial-gradient(circle at 88% 44%, rgba(213,107,118,.14), transparent 34%), var(--bg); }
+  .hero-grid { width: 100%; display: grid; grid-template-columns: minmax(0, .98fr) minmax(390px, 1.02fr); align-items: center; gap: clamp(34px, 5vw, 72px); }
+  .hero-copy { position: relative; z-index: 2; }
+  .hero h1 { max-width: 620px; font-size: clamp(42px, 5.2vw, 66px); line-height: 1.12; letter-spacing: -.055em; }
+  .hero h1 span { color: var(--accent-deep); }
+  .hero .hero-sub { max-width: 560px; font-size: 18px; line-height: 1.85; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-button { display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 12px 18px; font-size: 14px; font-weight: 700; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .hero-button span { font-size: 17px; line-height: 1; }
+  .hero-button-primary { color: #fff9f4; background: var(--accent-deep); box-shadow: 0 12px 24px rgba(119,47,75,.18); }
+  .hero-button-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(119,47,75,.25); }
+  .hero-button-quiet { color: var(--accent-deep); border: 1px solid var(--line); background: rgba(255,255,255,.46); }
+  .hero-button-quiet:hover { transform: translateY(-3px); border-color: var(--accent); background: #fff; }
+  .hero .hero-tags { margin-top: 24px; }
+  .avatar-stage { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 540px; padding: 26px 20px 20px; border: 1px solid rgba(119,47,75,.12); border-radius: 32px; background: radial-gradient(ellipse at 65% 20%, #f5d4cf, transparent 68%), linear-gradient(145deg, #fff7f0, #f9d9d6); box-shadow: 0 28px 70px rgba(119,47,75,.13), inset 0 1px 0 rgba(255,255,255,.8); }
+  .avatar-stage::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(119,47,75,.1); border-radius: 24px; pointer-events: none; }
+  .avatar-portrait { position: relative; isolation: isolate; overflow: hidden; width: min(100%, 298px); aspect-ratio: 2 / 3; border-radius: 46% 46% 16px 16px / 24% 24% 16px 16px; background: #a37562; box-shadow: 0 18px 36px -18px rgba(119,47,75,.48); }
+  .avatar-media { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+  .avatar-gaze, .avatar-wave { visibility: hidden; }
+  [data-layer="gaze"] .avatar-gaze, [data-layer="wave"] .avatar-wave { visibility: visible; }
+  .avatar-hand { position: absolute; left: 6%; top: 43%; width: 28%; height: 24%; min-width: 44px; min-height: 44px; border: 0; border-radius: 36%; background: transparent; touch-action: manipulation; }
+  .avatar-caption { position: relative; width: min(100%, 350px); min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+  .avatar-status { color: var(--accent-deep); }
+  .avatar-status:not(:empty) + .avatar-hint, .avatar-touch { display: none; }
+  .avatar-greet { flex: none; min-height: 44px; padding: 6px 12px; border: 1px solid var(--accent-deep); border-radius: 999px; background: var(--bg); color: var(--accent-deep); font: inherit; font-weight: 700; }
+  .avatar-stage [hidden] { display: none; }
+  .avatar-stage button { cursor: pointer; }
+  .avatar-stage button[aria-disabled="true"] { cursor: default; }
+  .avatar-stage button:focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 3px; }
+  .avatar-stage .avatar-hand:focus-visible { outline-color: #fff9f4; outline-offset: -4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .avatar-hand:not([aria-disabled="true"]):hover { outline: 2px solid #fff9f4; outline-offset: -4px; }
+    .avatar-greet:not([aria-disabled="true"]):hover { background: var(--accent-deep); color: #fff9f4; }
+  }
+  @media (pointer: coarse) { .avatar-mouse { display: none; } .avatar-touch { display: inline; } }
+  @media (prefers-reduced-motion: reduce) { .avatar-hint { display: none; } }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 20px; }
+    .nav-inner { padding: 0 20px; height: 62px; }
+    .hero { min-height: auto; padding: 48px 0 54px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    .hero-copy { order: 1; }
+    .avatar-stage { order: 2; min-height: 0; border-radius: 24px; }
+    .avatar-portrait { width: min(100%, 260px); }
+    .hero h1 { font-size: clamp(40px, 11vw, 56px); line-height: 1.14; }
+    .hero .hero-sub { font-size: 16px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); padding: 24px 20px; gap: 10px; }
+    .stat { padding: 16px; }
+    .stat .num { font-size: 28px; }
+    .caps, .systems { grid-template-columns: 1fr; }
+    .cap, .cap:nth-child(odd), .cap:nth-child(even) { padding: 22px; }
+    .proj { padding: 24px 20px; }
+    .edu-grid { grid-template-columns: 1fr; gap: 12px; }
+    .edu-grid > div { padding: 22px; }
+    section { padding: 56px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .hero-anim {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+
+  #print-resume, .copy, .details, dialog button {
+    font: inherit; font-size: 14px; color: var(--accent-deep); cursor: pointer;
+    background: var(--bg-alt); border: 0; padding: 7px 12px; border-radius: 10px;
+  }
+  .nav-links { align-items: center; white-space: nowrap; }
+  #print-resume { background: var(--accent-deep); color: white; }
+  .duties, #flow { padding-left: 1.3em; margin-top: 10px; }
+  .duties li, #flow li { margin-top: 6px; }
+  .duties b, #flow li::marker { color: var(--accent-deep); }
+  .sys { display: flex; flex-direction: column; }
+  .sys .stack { flex: 1; }
+  .details { align-self: start; background: transparent; padding: 16px 0 0; font-weight: 600; }
+  .details::after { content: ""; position: absolute; inset: 0; }
+  .sys:focus-within { outline: 2px solid var(--accent-deep); }
+  .contact-links span { display: inline-flex; gap: 6px; }
+  .copy { background: #ffffff20; color: white; }
+  .copy:hover { background: #ffffff38; }
+  #notice:not(:empty) { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    z-index: 1000; background: var(--bg-alt); color: var(--accent-deep); padding: 10px 20px;
+    border-radius: 24px; box-shadow: var(--shadow-md); white-space: nowrap; }
+  body:has(dialog[open]) { overflow: hidden; }
+  #system-info { margin: 0 0 0 auto; width: min(490px,100%); max-width: 100%;
+    height: 100dvh; max-height: 100%; padding: 32px; border: 0; background: var(--bg);
+    color: var(--ink); font-size: 15px; overscroll-behavior: contain; }
+  dialog::backdrop { background: #2d20235c; }
+  dialog form { float: right; }
+  dialog h2 { clear: both; padding-top: 12px; line-height: 1.4; }
+  dialog h3 { font-size: 16px; color: var(--accent-deep); margin: 22px 0 6px; }
+  #tools, figcaption { font: 12px/1.6 var(--mono); color: var(--muted); margin-top: 10px; }
+  dialog figure { background: white; padding: 16px; border: 1px solid var(--line); border-radius: 14px; font-size: 14px; }
+  dialog figure div { margin-top: 10px; display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; text-align: center; }
+  dialog figure span { background: var(--bg-alt); padding: 8px 0; border-radius: 5px; font-size: 13px; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: slide-in .24s ease-out; }
+    @keyframes slide-in { from { transform: translateX(100%); } }
+  }
+  @media (max-width: 600px) {
+    .nav-links { gap: 10px; overflow-x: auto; }
+    .nav-brand { flex: none; margin-right: 10px; }
+    #print-resume { padding: 7px 8px; }
+    #system-info { width: 100%; padding: 22px; }
+    .tl-item { grid-template-columns: 1fr; gap: 4px; }
+    .tl::before, .tl-item::after { display: none; }
+    .contact-links a { padding-inline: 10px; }
+  }
+  @page { size: A4; margin: 14mm 16mm; }
+  @media print {
+    *, *::before, *::after { animation: none !important; transition: none !important;
+      transform: none !important; box-shadow: none !important; color: #222 !important; background: none !important; }
+    nav, button, .scroll-progress, .avatar-stage, .hero-actions, .hero-signal, .spotlight,
+    .tl::before, .tl-item::after, dialog, #notice, .sec-kicker { display: none !important; }
+    body, .stats, .proj, .sys { overflow: visible !important; }
+    .hero-anim, .reveal { opacity: 1 !important; }
+    .hero, section, .contact, footer { min-height: 0; padding: 8px 0; }
+    .hero-grid, .wrap, .caps, .systems, .projects, .proj, .tl-item, .edu-grid, .stats-grid { display: block; padding: 0; }
+    .hero h1 { font-size: 22pt; }
+    .hero h1 br { display: none; }
+    .hero .hero-sub, .contact p { max-width: none; }
+    .sec-title { font-size: 16pt; }
+    .sec-head { margin-bottom: 4px; break-inside: avoid; break-after: avoid; }
+    .stat, .stat .num, .stat .label, .proj .no, .proj .role { display: inline; font-size: 10pt; padding: 0 4px 0 0; }
+    #systems { break-before: page; }
+    .stat { white-space: nowrap; border: 0; }
+    .stat .num .unit { font-size: 10pt; }
+    .count { font-size: 0; letter-spacing: normal; }
+    .count::after { content: attr(data-target); font-size: 10pt; }
+    .cap, .sys, .proj, .tl-item, .edu-grid > div, .contact { break-inside: avoid; padding: 8px 0 !important; border: none; }
+    .proj h3 { font-size: 13pt; }
+    .proj .lead, .proj .outcome, .cap p, .sys .pain, .tl-item .desc, .about-copy, .hero .hero-sub { font-size: 10pt; line-height: 1.5; }
+    .contact-links, .sys .stack, .proj .ktags { margin-top: 4px; }
+    .contact-links a { padding: 0; min-height: 0; }
+  }
+</style>
+  <link rel="stylesheet" href="assets/site-motion/react-bits-inspired.css">
+  <script defer src="assets/site-motion/react-bits-inspired.js"></script>
+  
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="space.css">
+<script defer src="space.bundle.js"></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<nav><div class="nav-inner"><a class="brand" href="#top">ZOE CAO.</a><div class="nav-links"><a href="#studio">工作室</a><a href="#projects">项目</a><a href="#about">关于</a><a href="#contact">联系</a></div><button id="print-resume">导出简历 ↗</button></div></nav>
+<main id="top">
+<div class="journey"><div class="viewport"><canvas id="space" aria-hidden="true"></canvas>
+<div class="targets" hidden><button data-screen="0">研发成本 ↗</button><button data-screen="1">人才盘点 ↗</button><button data-screen="2">绩效工作台 ↗</button></div>
+<header class="cover">
+<div class="cover-body">
+<div class="editorial"><div class="identity"><div><b>曹婷 Zoe</b><p>HRBP · 组织发展 · AI 产品实践</p></div><svg class="autograph" viewBox="0 0 184 100" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-label="Zoe" role="img"><path pathLength="1" d="M17 37C-3 38 53 3 81 8S-9 96 13 89Q62 56 93 53M92 31C80 24 66 54 80 48S96 25 87 30Q91 45 116 32C143 10 100 22 109 36Q115 47 165 21M39 88Q100 57 149 60"/></svg></div>
+<h1>我研究组织如何运转，<br>也亲手构建它所需要的系统。</h1>
+<a class="enter" href="#studio">进入工作室 <span>↓</span></a></div>
+    <div class="avatar-stage" data-avatar-stage>
+      <div class="avatar-portrait" data-layer="poster">
+        <picture>
+          <source srcset="assets/character/zoe-video-poster.webp" type="image/webp">
+          <img class="avatar-media" src="assets/character/zoe-avatar-fallback.svg" alt="身穿暖杏色外套、抬起手的 Q 版 Zoe" width="800" height="1200" fetchpriority="high">
+        </picture>
+        <canvas class="avatar-media avatar-gaze" width="384" height="576" aria-hidden="true"></canvas>
+        <video class="avatar-media avatar-wave" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+        <button class="avatar-hand" type="button" data-greet aria-label="点 Zoe 的手打招呼" hidden></button>
+      </div>
+      <div class="avatar-caption" hidden>
+        <div>
+          <div class="avatar-status" role="status"></div>
+          <div class="avatar-hint"><span class="avatar-mouse">左右移动鼠标试试</span><span class="avatar-touch">点 Zoe 的手试试</span></div>
+        </div>
+        <button class="avatar-greet" type="button" data-greet>打个招呼 <span aria-hidden="true">✦</span></button>
+      </div>
+    </div>
+  </div>
+<div class="numbers"><a href="#systems"><b>3</b> 套<small>自研 HR 系统</small></a><a href="#systems"><b>60</b>%<small>人才盘点效率提升</small></a><a href="#outsourcing"><b>2</b> 万+<small>外包系统面向的用工规模</small></a></div>
+</header>
+<div class="room" inert>
+<div class="world"><img src="scene.jpg" alt="Zoe 坐在琥珀色玻璃工作台前" fetchpriority="high">
+<div class="instruments">
+<button class="glass talent" aria-label="打开人才盘点系统详情" data-open="1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+<button class="glass bars" aria-label="打开绩效系统详情" data-open="2"><i></i><i></i><i></i><i></i><i></i></button>
+<button class="glass cost" aria-label="打开成本核算平台详情" data-open="0"><svg viewBox="0 0 100 76" fill="currentColor" aria-hidden="true"><path d="M50 21V38H15V54M50 38V54M50 38H85V54" fill="none" stroke="currentColor" stroke-width="2"/><path d="M39 3h22v18H39zM4 54h22v18H4zM39 54h22v18H39zM74 54h22v18H74z"/></svg></button>
+</div></div>
+<div class="room-copy"><p>ZOE’S STUDIO　 /　作品</p><h2>从一张表格，<br>到三套 HR 系统。</h2><p>工时如何追溯？人才如何盘点？绩效如何跟踪？<br>在这里，看看我为这些问题做的工具。</p>
+<a class="enter" href="#systems">探索系统 <span>↓</span></a></div>
+</div></div><div id="studio"></div></div>
+<div class="night"><section id="systems">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Self-Built Systems</div>
+      <div class="sec-title">自研 HR 核心系统</div>
+      <p style="margin-top:12px; font-size:15px; color:var(--muted); max-width:720px;">人才盘点、研发成本核算、绩效三套系统，以 <strong style="color:var(--ink);">0 采购成本替代手工计算</strong>，支撑数据留档与审计合规。</p>
+    </div>
+    <div class="systems">
+      <div class="sys reveal" data-key="cost"><img class="shot" loading="lazy" src="screens/cost.png" alt="研发成本数据看板">
+        <div class="name">研发人力成本核算平台 <span class="status">已上线</span></div>
+        <div class="pain">解决研发加计扣除税务核查时数据难回溯的痛点，建成「工时—成本—合规证据链」闭环。</div>
+        <div class="stack">React · Supabase · PostgreSQL · 钉钉 OAuth</div>
+        <button class="details" aria-haspopup="dialog" aria-label="查看研发人力成本核算平台详情">查看详情 →</button>
+      </div>
+      <div class="sys reveal" data-key="talent"><img class="shot" loading="lazy" src="screens/talent.png" alt="人才九宫格">
+        <div class="name">人才盘点系统 <span class="status">已上线</span></div>
+        <div class="pain">人才盘点从手工表格走向系统化，效率提升 60%，支撑九宫格与继任决策。</div>
+        <div class="stack">React · Supabase</div>
+        <button class="details" aria-haspopup="dialog" aria-label="查看人才盘点系统详情">查看详情 →</button>
+      </div>
+      <div class="sys reveal" data-key="performance"><img class="shot" loading="lazy" src="screens/performance.png" alt="绩效工作台">
+        <div class="name">企业级绩效系统 <span class="status">已上线</span></div>
+        <div class="pain">自建绩效系统替换外部采购的钉钉绩效，落地季度/半年度/年度绩效闭环。</div>
+        <div class="stack">React · Vite · PostgreSQL</div>
+        <button class="details" aria-haspopup="dialog" aria-label="查看企业级绩效系统详情">查看详情 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Selected Work</div>
+      <div class="sec-title">代表项目</div>
+    </div>
+    <div class="projects">
+
+      <div class="proj reveal">
+        <div class="no">01<div class="role">发起人 / 架构决策者</div></div>
+        <div>
+          <h3>回响团队 · AI Native 多 Agent 协作系统</h3>
+          <p class="lead">
+            国企环境下想孵化 AI 创新产品，但受制度约束、研发人力几乎为零，「招人 + 外包」路径走不通。
+            我以 AI Coding Agent 为核心组件<b>组建 AI Native 团队</b>，与 AI 协作设计 8 角色多 Agent 架构，
+            在关键决策点强制人工审批，设计零信任凭据矩阵、数据层脱敏和提示注入防护。
+          </p>
+          <p class="outcome">
+            打通钉钉 Stream 协作流程，从群内 @机器人、编排派发到结果回群。完成 6 阶段云端部署方案，编排逻辑、任务路由、红线判定本地验证通过，
+            「AI 出方案、人做决策」协作闭环跑通，验证「1 人 + 多 Agent 替代研发团队」的新组织模式。
+          </p>
+          <div class="ktags">
+            <span>多 Agent 架构</span><span>安全治理</span><span>钉钉 Stream</span><span>组织新形态</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj reveal" id="outsourcing">
+        <div class="no">02<div class="role">产品经理 + 项目经理</div></div>
+        <div>
+          <h3>外包用工管理系统 0-1 交付</h3>
+          <p class="lead">
+            上级单位（中国电信省公司）为治理 <b>2 万+ 外包人员</b>、多地市用工合规风险发起系统建设，
+            基于对 HR 业务与合规的理解，主动请缨承接方案设计与交付。制定定制开发报价与阶梯定价对标方案，编制 P0/P1/P2 分级开发交接清单。
+          </p>
+          <p class="outcome">
+            完成需求分析与 PRD、移动端 UI 与设计规范、5 个外部系统集成方案、双视图组织架构与四级权限体系；
+            定位并解决 2.8 万存量数据中 5000+ 条同步异常，推动系统进入嘉兴试点阶段。我成为上级单位 HR 系统建设与交付的牵头人。
+          </p>
+          <div class="ktags">
+            <span>ToB 交付</span><span>PRD</span><span>系统集成</span><span>权限设计</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="no">03<div class="role">发起人 / 牵头人</div></div>
+        <div>
+          <h3>OKR 管理体系搭建与战略闭环</h3>
+          <p class="lead">
+            公司仅有 KPI 导向，上下层目标不对齐、业务线缺乏协同。引入华为 DSTE 方法论赋能战略解码，
+            组织季度和半年度目标共创与复盘，推动 OKR 系统上线，建立「设定—跟踪—复盘」全流程闭环。
+          </p>
+          <p class="outcome">
+            建成覆盖 4 大业务线 + 5 大支撑部门的组织 OKR 体系，实现战略目标层层解码、过程可控、结果可复盘。
+          </p>
+          <div class="ktags"><span>战略解码</span><span>OKR</span><span>DSTE</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="no">04<div class="role">独立牵头</div></div>
+        <div>
+          <h3>技术岗位胜任力图谱建设</h3>
+          <p class="lead">
+            技术团队缺乏统一能力标准与发展通道，人才选拔依赖主观判断。通过岗位分析、管理层访谈、
+            行业对标梳理能力要素与分级标准，将能力标准与职级体系对接。
+          </p>
+          <p class="outcome">
+            输出覆盖 6 个技术岗位的胜任力图谱，已应用于年度人才盘点、干部选拔及培训需求分析。
+          </p>
+          <div class="ktags"><span>胜任力模型</span><span>职级体系</span><span>人才标准</span></div>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="no">05<div class="role">从 0 到 1</div></div>
+        <div>
+          <h3>研发积分与工时合规体系建设</h3>
+          <p class="lead">
+            研发工作量缺乏量化标准，且集团要求研发工时全面线上化填报。借鉴网易易盾/杭研经验设计积分规则，
+            创建 EP 平台实现任务上线实时跟踪。
+          </p>
+          <p class="outcome">
+            工时线上填报率达 100%，无缝衔接电信集团工时全面线上化要求，为研发成本核算与加计扣除合规奠定数据基础。
+          </p>
+          <div class="ktags"><span>积分激励</span><span>工时合规</span><span>SOP</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</div><section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">About</div>
+      <div class="sec-title">关于我</div>
+    </div>
+    <p class="about-copy reveal">
+      4 年 HR 全模块实战，现任<span class="hl">翼信科技（中国电信子公司）HRBP</span>，独立统管
+      75 名正式员工全模块运营、统筹年薪酬总额 4000 万级。从互联网公司到运营商国企，
+      我把两套打法融成一条路径——<strong>以 AI Coding 自建 HR 核心系统</strong>，让人才盘点、研发成本核算、
+      绩效等场景从手工走向数字化，<strong>以数据留档支撑审计合规</strong>。
+    </p>
+  </div>
+</section>
+
+<section id="capabilities" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Capabilities</div>
+      <div class="sec-title">核心能力</div>
+    </div>
+    <div class="caps">
+      <div class="cap reveal">
+        <div class="idx">01</div>
+        <h3>HR 数字化 / AI 赋能</h3>
+        <p>
+          <span class="kw">AI Coding 自建 HR 系统</span> · AI Native 团队组织与多 Agent 系统设计 ·
+          HRIS 搭建与迁移 · 数据留档与审计合规 · ToB 产品交付与项目管理
+        </p>
+      </div>
+      <div class="cap reveal">
+        <div class="idx">02</div>
+        <h3>组织发展（OD）</h3>
+        <p>
+          <span class="kw">组织诊断</span> · 战略解码 · OKR 体系搭建与运营 · 组织效能
+        </p>
+      </div>
+      <div class="cap reveal">
+        <div class="idx">03</div>
+        <h3>人才发展（TD）</h3>
+        <p>
+          <span class="kw">人才盘点</span> · 胜任力模型 · 干部选拔培养 · 梯队建设 · 任职资格体系
+        </p>
+      </div>
+      <div class="cap reveal">
+        <div class="idx">04</div>
+        <h3>薪酬绩效与合规</h3>
+        <p>
+          <span class="kw">薪酬体系设计</span> · 绩效闭环 · 社保个税合规 · 劳动用工合规
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Experience</div>
+      <div class="sec-title">工作经历</div>
+    </div>
+    <div class="tl">
+      <div class="tl-item current reveal">
+        <div class="period">2022.08 — 至今</div>
+        <div>
+          <div class="org">浙江翼信科技有限公司（中国电信子公司）</div>
+          <div class="pos">HRBP · 唯一 HR</div>
+          <div class="desc">
+            独立统管 75 名正式员工全模块运营，统筹年薪酬总额 4000 万级，深度参与战略落地与组织能力建设。
+            <ul class="duties">
+              <li><b>招聘与配置</b>　负责从需求确认到入职的全过程，重点招聘财务经理和研发人员。</li>
+              <li><b>培训与发展</b>　设立周五学习日，搭建内部讲师体系，面向全员组织培训。</li>
+              <li><b>员工关系与制度建设</b>　从零建立人力资源制度，管理入离调转、劳动合同和考勤假期。</li>
+              <li><b>战略与组织发展</b>　主导战略规划，组织战略共识研讨、组织诊断和能力差距分析。</li>
+              <li><b>人才发展与干部管理</b>　建立干部选拔、培养和任用机制，定期开展人才盘点与干部 360 评估。</li>
+              <li><b>薪酬绩效与合规</b>　搭建薪酬、社保和个税合规体系，推动季度、半年度和年度绩效管理。</li>
+              <li><b>信息化建设</b>　自建 HR 核心系统，主导 HR 系统从网易迁移至钉钉，推动薪酬系统与电信财辅系统对接。</li>
+              <li><b>上级单位合规对接</b>　配合干部选举，按时完成系统数据上报和国企改革报表。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="period">2022.04 — 2022.08</div>
+        <div>
+          <div class="org">浙江顺路物流有限公司</div>
+          <div class="pos">人力资源专员</div>
+          <div class="desc">优化员工等级评定方案；搭建流失管控制度；规范季度晋升考核数据模板。</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="period">2021.03 — 2022.03</div>
+        <div>
+          <div class="org">网易（杭州）/ 网易智企</div>
+          <div class="pos">HR 实习生</div>
+          <div class="desc">独立负责多业务线实习生招聘，日均筛选简历 100+、月均发放 offer 25 份；参与社招、面试官、内推运营。</div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="period">2020.09 — 2021.03</div>
+        <div>
+          <div class="org">新东方教育科技集团</div>
+          <div class="pos">招聘实习生</div>
+          <div class="desc">承担市场监察专员岗招聘全流程及工资发放与数据核算。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="edu" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Education & Credentials</div>
+      <div class="sec-title">教育 & 资质</div>
+    </div>
+    <div class="edu-grid reveal">
+      <div>
+        <h3>教育背景</h3>
+        <div class="edu-item">
+          <div class="org">南京信息工程大学</div>
+          <div class="meta">硕士 · 应用经济学 · 2019.09—2022.06（发表学术论文 2 篇）· 正式党员</div>
+        </div>
+        <div class="edu-item">
+          <div class="org">淮北师范大学</div>
+          <div class="meta">本科 · 经济学 · 2014—2018</div>
+        </div>
+      </div>
+      <div>
+        <h3>专业资质</h3>
+        <div class="cert-list">
+          初级人力资源经济师<br>
+          AI Prompt Engineer 认证 · AI Agent 认证<br>
+          OKR 牵头人训练营 · BP 训练营 · 战略落地七件套
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Contact</div>
+      <div class="sec-title">保持联系</div>
+    </div>
+    <p class="reveal">如果你正在寻找一位既懂 HR 业务与国企合规、又能用 AI 把组织问题落成系统的人，欢迎联系。</p>
+    <div class="contact-links reveal">
+      <span><a href="mailto:915171034@qq.com">✉ 915171034@qq.com</a><button class="copy" aria-label="复制邮箱">复制</button></span>
+      <span><a href="tel:18968119601">☎ 189 6811 9601</a><button class="copy" aria-label="复制电话">复制</button></span>
+    </div>
+  </div>
+</section>
+
+</main><div id="notice" role="status"></div>
+<dialog id="zoom" aria-label="系统截图"><form method="dialog"><button autofocus>关闭 ×</button></form><button class="zoom-toggle" aria-label="切换原始尺寸"><img alt=""></button></dialog>
+<dialog id="system-info" aria-labelledby="system-title">
+  <form method="dialog"><button autofocus>关闭 ×</button></form>
+  <div class="sec-kicker">自研 HR 核心系统</div>
+  <h2 id="system-title"></h2>
+  <button id="expand"><img alt=""><span>放大查看 ↗</span></button><h3>业务难点与留档要求</h3><p id="need"></p>
+  <h3>核心流程</h3><ol id="flow"></ol>
+  <h3>技术与成效</h3><p id="impact"></p><p id="tools"></p>
+  
+</dialog>
+
+<footer><svg class="autograph" viewBox="0 0 184 100" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-label="Zoe" role="img"><path pathLength="1" d="M17 37C-3 38 53 3 81 8S-9 96 13 89Q62 56 93 53M92 31C80 24 66 54 80 48S96 25 87 30Q91 45 116 32C143 10 100 22 109 36Q115 47 165 21M39 88Q100 57 149 60"/></svg>
+  曹婷 Zoe · 杭州 · HR 数字化与 AI Native 实践者
+</footer>
+
+<script>
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.querySelector('nav');
+  const progress = document.querySelector('.scroll-progress');
+  const sections = [...document.querySelectorAll('section[id]')];
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0})`;
+    const current = sections.reduce((active, section) => section.getBoundingClientRect().top <= 150 ? section : active, sections[0]);
+    navLinks.forEach(link => link.classList.toggle('is-active', current && link.getAttribute('href') === '#' + current.id));
+  }
+  let scrollFrame = 0;
+  function scheduleScrollUpdate() {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      onScroll();
+    });
+  }
+  window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+  window.addEventListener('resize', scheduleScrollUpdate);
+  onScroll();
+
+  document.querySelector('#print-resume').onclick = () => window.print();
+  const notice = document.querySelector('#notice');
+  let noticeTimer;
+  document.querySelectorAll('.copy').forEach(button => {
+    const link = button.previousElementSibling;
+    button.onclick = async () => {
+      clearTimeout(noticeTimer);
+      try {
+        await navigator.clipboard.writeText(link.getAttribute('href').split(':')[1]);
+        notice.textContent = link.protocol === 'tel:' ? '电话已复制' : '邮箱已复制';
+      } catch {
+        notice.textContent = '复制受限，请长按或选中后复制';
+      }
+      noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2400);
+    };
+  });
+
+  const systems = [
+    {
+      need: '税务核查时，需要从研发成本追溯到原始工时记录，手工汇总后很难逐项核对。',
+      flow: ['归集研发工时', '按工时核算人力成本', '留存核算依据，供税务核查'],
+      impact: '把工时记录与核算结果关联起来，支撑公司通过研发费用加计扣除核查。',
+    },
+    {
+      need: '分散的表格需要反复合并，盘点结果也需要留档，方便后续复盘和继任讨论。',
+      flow: ['汇总盘点信息', '通过九宫格查看分布', '结合盘点结果讨论继任安排'],
+      impact: '用统一的盘点视图替代手工整理，盘点效率提升 60%。',
+    },
+    {
+      need: '季度、半年度和年度绩效需要按周期跟踪并留存结果，便于后续复核。',
+      flow: ['按考核周期设定目标', '跟踪进展并开展评价', '汇总和留存绩效结果'],
+      impact: '自建系统替代外购的钉钉绩效，统一管理三个考核周期。',
+    }
+  ];
+  const panel = document.querySelector('#system-info');
+  const zoom = document.querySelector('#zoom');
+  const toggle = zoom.querySelector('.zoom-toggle');
+  panel.querySelector('#expand').onclick = () => {
+    const img = panel.querySelector('img');
+    Object.assign(toggle.querySelector('img'), {src:img.src,alt:img.alt});
+    toggle.classList.remove('full');
+    zoom.showModal();
+  };
+  toggle.onclick = () => toggle.classList.toggle('full');
+  function renderItems(selector, tag, values) {
+    panel.querySelector(selector).replaceChildren(...values.map(value => {
+      const item = document.createElement(tag);
+      item.textContent = value;
+      return item;
+    }));
+  }
+  document.querySelectorAll('.details').forEach((button, index) => {
+    const card = button.closest('.sys');
+    const info = systems[index];
+    button.onclick = () => {
+      panel.querySelector('h2').textContent = card.querySelector('.name').firstChild.textContent.trim();
+      panel.querySelector('#need').textContent = info.need;
+      panel.querySelector('#impact').textContent = info.impact;
+      panel.querySelector('#tools').textContent = card.querySelector('.stack').textContent;
+      const shot = card.querySelector('.shot');
+      Object.assign(panel.querySelector('#expand img'), {src:shot.src, alt:shot.alt});
+      renderItems('#flow', 'li', info.flow);
+      
+      panel.showModal();
+      panel.scrollTop = 0;
+    };
+  });
+
+})();
+</script>
+
+</body>
+</html>

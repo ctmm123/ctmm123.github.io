@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 680" role="img" aria-labelledby="title desc">
+  <title id="title">Zoe 卡通化身占位图</title>
+  <desc id="desc">暖杏粉与深莓红配色的职业化女性半身插画</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2eb"/><stop offset="1" stop-color="#f8d9d5"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33242a"/><stop offset="1" stop-color="#5c3441"/></linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b3c59"/><stop offset="1" stop-color="#652c47"/></linearGradient>
+  </defs>
+  <ellipse cx="260" cy="640" rx="160" ry="24" fill="#772f4b" opacity=".13"/>
+  <path d="M113 632c9-125 79-171 147-171s139 49 148 171z" fill="url(#coat)"/>
+  <path d="M179 493c21 13 52 20 81 20s63-7 82-20l-17-62H194z" fill="#fff9f4"/>
+  <path d="M219 463l41 47 41-47 10 31-51 59-51-59z" fill="#d56b76"/>
+  <rect x="244" y="470" width="32" height="49" rx="14" fill="#eab8a8"/>
+  <ellipse cx="260" cy="303" rx="123" ry="151" fill="#eab8a8"/>
+  <path d="M137 314c-19-85 9-182 122-187 104-5 141 86 123 187l-39-69c-46 18-101 22-161 5z" fill="url(#hair)"/>
+  <path d="M146 292c-19 112-2 245 41 283l-79 47c-24-105-18-266 38-330zM374 292c19 112 2 245-41 283l79 47c24-105 18-266-38-330z" fill="url(#hair)"/>
+  <path d="M178 273c23-26 48-37 82-38 34 1 60 12 82 38-7-54-40-101-83-101s-74 45-81 101z" fill="#2b2026"/>
+  <ellipse cx="214" cy="318" rx="13" ry="17" fill="#2d2023"/><ellipse cx="306" cy="318" rx="13" ry="17" fill="#2d2023"/>
+  <circle cx="218" cy="313" r="4" fill="#fff"/><circle cx="310" cy="313" r="4" fill="#fff"/>
+  <path d="M190 286q25-18 47 0M283 286q25-18 47 0" fill="none" stroke="#5c3a45" stroke-width="7" stroke-linecap="round"/>
+  <path d="M237 377q23 13 46 0" fill="none" stroke="#9b5260" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="184" cy="370" r="20" fill="#f2a7a5" opacity=".32"/><circle cx="336" cy="370" r="20" fill="#f2a7a5" opacity=".32"/>
+  <path d="M152 458c-36 8-58 31-75 64l62 24 60-55z" fill="#eab8a8"/>
+  <path d="M368 458c40 7 67 32 82 67l-67 21-49-57z" fill="#eab8a8"/>
+  <path d="M410 500q45-8 55-38" fill="none" stroke="#eab8a8" stroke-width="31" stroke-linecap="round"/>
+  <path d="M465 462q24-22 17-47" fill="none" stroke="#eab8a8" stroke-width="24" stroke-linecap="round"/>
+  <path d="M225 446h70" stroke="#f3d69a" stroke-width="4" stroke-linecap="round"/><circle cx="244" cy="446" r="7" fill="#f3d69a"/><circle cx="260" cy="454" r="7" fill="#f3d69a"/><circle cx="276" cy="446" r="7" fill="#f3d69a"/>
+</svg>
